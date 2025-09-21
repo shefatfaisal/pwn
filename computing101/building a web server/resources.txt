@@ -1,0 +1,28 @@
+how we talk to outside world 
+acutally we cant directly only kerner(operatig system) can interact with hardware
+we have to interact with kernel and then kernel will interact with hardware(router)
+
+we can do it by syscall
+
+
+open system call open a file if it exits
+
+
+open("/flag", O_RDONLY, 0)
+
+it gonna interpret as some of assembly and then 
+we write
+syscall()
+
+when we do the system call it interacts with kernel then kernel load them in its memory and its return fd value
+so next time we can reference them by that FD number 
+
+
+#network system call
+
+there are number of system calls that are related to network. being able to accessing internet one of these syscall is 
+socket. socket is a type of file it creats an endpoint for communication and returns a file descriptor that refer to that 
+endpoint. socket is jus concept of there are endpoint a and endpoint b and somehow link them up 
+
+
+the next system call is bind() system call 

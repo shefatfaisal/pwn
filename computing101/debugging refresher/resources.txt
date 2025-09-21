@@ -1,0 +1,71 @@
+gdb program directions
+
+
+first run the program gcc example.c
+then by default open "a.out" file
+
+
+then we can load the program into gdb ./a.out
+
+in order to run the program we use run command  run(in short r) then giving arguments
+
+break *main will do break at main giving info about memory address
+if we do "info register" then we can see the current state of the register if we need to see
+one register "print(short hand p) $rax" here we use dollar sign because variable are referenced using the dollar
+sign in GDB. 
+also we can do examine short form x which allows us to specify the format how i want to display the information
+one thing about examine is that we can see instructions in specific location
+
+x/i $rip (means examine the instructions at location rip)
+also we do like this i need to examine 10 instructions in rip
+x/10i $rip
+
+we also see i have to see what in main what instructions i have in the main by disassembling it i can see all of the main assembly
+
+"disassemble(in short disass) main"
+
+"disass my_hello_function"
+
+also we can examine rsp
+
+x/4gx $rsp (4 instructions as giant hex at rsp)
+x/4d $rsp   (integer)
+x/4u $rsp   (unsigned integer)
+x/4a $rsp   (address)
+
+
+one thing about print is anything we print in gdb it saved by numeriacal number 
+$1, $2 something like that we can use later but instructions dont do that
+
+si vs ni
+
+si steps into next address whether its instructions or not that means 
+si will change rip tp another function if rip in the main
+
+but ni will just return the function value but wont enter the function
+
+and we can use finish in order to execute the rest of the function execution
+
+how many breakpoint we have "info break". we can delete a breakpoint by "del break 1"
+
+
+but we can copy any address of the program and say this is my breakpoint but this is not good practice
+to hardcoded any address as a breakpoint but it changes
+
+rather we can use something relatively "break *my_hello_function + 51" 
+
+
+if we do print $rsi gdb will assign a variable for us to use later this value
+also we can also define variable as our own 
+"set $my_var = $rdi"
+
+ok, register also a variable because in order to prit the value that its hole we have to put dollar sign
+we can also chage the variable's value(that means register value!!) 
+like "set $rax = 0" its gonna chage the value of rax
+thats why gdb is powerful 
+we can set rip into random value that means without executing previous command we can start from any address
+
+
+we can run gdb script to examine our output file that means all of the commands we are using we will write in
+a file then 
+"gdb -x my_script.gdb ./a.out"
